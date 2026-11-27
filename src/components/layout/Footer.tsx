@@ -59,6 +59,7 @@ export function Footer({ hideContact = false }: { hideContact?: boolean }) {
     { href: "/portfolio", label: t("nav.portfolio") },
     { href: "/cases", label: t("nav.cases") },
     { href: "/lab", label: t("nav.lab") },
+    { href: "/sobre", label: t("nav.about") },
     { href: "/contato", label: t("nav.contact") },
   ];
 

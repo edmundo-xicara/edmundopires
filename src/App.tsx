@@ -16,6 +16,7 @@ import { CaseReturnTracker } from "@/lib/caseTransition";
 import Lab from "./pages/Lab";
 import Portfolio from "./pages/Midia";
 import Contato from "./pages/Contato";
+import Sobre from "./pages/Sobre";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/lab" element={<Lab />} />
           <Route path="/servicos" element={<Navigate to="/" replace />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/sobre" element={<Sobre />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
