@@ -376,6 +376,26 @@ const translations: Record<Language, Record<string, string>> = {
     "footer.copy": "Copiar",
     "footer.whatsapp": "Chamar no WhatsApp",
 
+    "nav.about": "Sobre",
+
+    // Sobre
+    "sobre.kicker": "Sobre",
+    "sobre.titleA": "Quem",
+    "sobre.titleMark": "sou eu",
+    "sobre.lede": "Sou o **Edmundo Pires Neto**, mineiro de Conselheiro Lafaiete. Passei pela física, aprendi a programar sozinho e fiquei anos dentro de canais grandes do YouTube. Hoje junto essas coisas num trabalho só: **criar automações para quem produz vídeo**.",
+    "sobre.photoAlt": "Edmundo sorrindo, de óculos, com um lago e árvores ao fundo",
+    "sobre.photoCaption": "oi, sou eu :)",
+    "sobre.storyLabel": "Minha história",
+    "sobre.certsLabel": "Certificados da Alura",
+    "sobre.certKicker": "Certificado · Alura",
+    "sobre.courses": "cursos",
+    "sobre.certSee": "ver",
+    "sobre.endA": "E daqui pra",
+    "sobre.endMark": "frente",
+    "sobre.endText": "O Lab mostra o que ando construindo agora. Se tiver um projeto em mente, me chama.",
+    "sobre.endLab": "Ver o Lab",
+    "sobre.endTalk": "Falar comigo",
+
     // 404
     "notFound.message": "Oops! Página não encontrada",
     "notFound.back": "Voltar para Home",
@@ -746,6 +766,26 @@ const translations: Record<Language, Record<string, string>> = {
     "footer.titleEnd": "?",
     "footer.copy": "Copy",
     "footer.whatsapp": "Message on WhatsApp",
+
+    "nav.about": "About",
+
+    // About
+    "sobre.kicker": "About",
+    "sobre.titleA": "Who",
+    "sobre.titleMark": "I am",
+    "sobre.lede": "I'm **Edmundo Pires Neto**, from Conselheiro Lafaiete, in Minas Gerais, Brazil. I studied physics, taught myself to code and spent years inside big YouTube channels. Today I bring all of it into one job: **building automations for people who make video**.",
+    "sobre.photoAlt": "Edmundo smiling, wearing glasses, with a lake and trees behind him",
+    "sobre.photoCaption": "hi, that's me :)",
+    "sobre.storyLabel": "My story",
+    "sobre.certsLabel": "Alura certificates",
+    "sobre.certKicker": "Certificate · Alura",
+    "sobre.courses": "courses",
+    "sobre.certSee": "view",
+    "sobre.endA": "And from",
+    "sobre.endMark": "here on",
+    "sobre.endText": "The Lab shows what I'm building right now. If you have a project in mind, get in touch.",
+    "sobre.endLab": "See the Lab",
+    "sobre.endTalk": "Get in touch",
 
     // 404
     "notFound.message": "Oops! Page not found",

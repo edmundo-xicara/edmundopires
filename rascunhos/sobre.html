@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>byedstudio sobre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;600&family=Kaushan+Script&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: "Quem sou eu" as a story in chapters along a line that draws itself as you scroll.
+   Each chapter has a place/time kicker, a short text and polaroids pinned beside it. Violeta tokens. */
+:root {
+  --bg: #F3F1F8; --surface: #FFFFFF; --ink: #1A1030; --muted: #625A78;
+  --accent: #6A2BFF; --on-accent: #FFFFFF; --marker: #FFD23F; --line: #DCD8E3; --soft: #E9E3F8;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --type: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --brush: "Kaushan Script", "Segoe Script", cursive;
+  --hand: "Caveat", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--body); overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1; margin: 0; text-wrap: balance; }
+p, figure { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+main { overflow-x: clip; } /* tilted polaroids must not widen the page on phones */
+.mono { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 12px 20px; font-weight: 600; font-size: 15px; background: var(--accent); color: #fff; border: 0; cursor: pointer; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.btn:hover { transform: scale(1.04); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* header + logo, as on the other drafts */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+nav.links { display: flex; gap: 30px; font-size: 15px; font-weight: 500; }
+nav.links a { color: var(--muted); position: relative; padding-block: 6px; }
+nav.links a.on { color: var(--ink); }
+nav.links a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; border-radius: 3px; background: var(--accent); }
+@media (max-width: 760px) { nav.links { display: none; } }
+.bm { display: inline-flex; align-items: baseline; font-size: 24px; line-height: 1; white-space: nowrap; }
+.bm .pr { font: 600 .9em/1 var(--type); color: var(--accent); margin-right: .28em; opacity: .75; }
+.bm .tt { font: 600 .9em/1 var(--type); letter-spacing: .01em; }
+.bm .cur { display: inline-block; width: .09em; height: .95em; margin: 0 .1em 0 .06em; background: var(--accent); align-self: center; animation: blink 1.05s steps(2) infinite; }
+.bm .paint { margin-left: .1em; font: 400 1.3em/1 var(--brush); color: var(--accent); filter: url(#ink-sm); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* hero: big title on the left, the main photo as a taped polaroid on the right */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 8vw, 110px) clamp(40px, 6vw, 80px); }
+.hero .mono { color: var(--accent); }
+.hero h1 { margin-top: 14px; font-size: clamp(64px, 11vw, 168px); font-variation-settings: "wdth" 76; letter-spacing: -.05em; line-height: .86; }
+.hero h1 .mk { position: relative; display: inline-block; }
+.hero h1 .mk::before { content: ""; position: absolute; left: -.04em; right: -.06em; bottom: .06em; height: .34em; background: var(--marker); z-index: -1; border-radius: .08em; transform: scaleX(0) rotate(-1.2deg); transform-origin: left; animation: mark .9s .5s cubic-bezier(.6,0,.2,1) forwards; }
+@keyframes mark { to { transform: scaleX(1) rotate(-1.2deg); } }
+.hero .lede { margin-top: 26px; max-width: 30em; font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); }
+.hero .lede b { color: var(--ink); font-weight: 600; }
+.hero .where { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 12px var(--mono); padding: 6px 11px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
+.hero .pol { justify-self: center; width: min(100%, 380px); --r: 3deg; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero .pol { width: min(78%, 320px); order: -1; }
+}
+
+/* polaroid: white frame, handwritten caption, a strip of tape on top */
+.pol { position: relative; background: var(--surface); padding: 12px 12px 0; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,16,48,.08), 0 18px 40px -18px rgba(26,16,48,.35); transform: rotate(var(--r, 0deg)); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+.pol:hover { transform: rotate(0deg) scale(1.03); z-index: 3; }
+.pol::before { content: ""; position: absolute; top: -12px; left: 50%; width: 86px; height: 24px; background: color-mix(in srgb, var(--marker) 60%, transparent); transform: translateX(-50%) rotate(-3deg); }
+.pol .ph { aspect-ratio: 4/5; border-radius: 2px; overflow: hidden; background: var(--soft); }
+.pol.wide .ph { aspect-ratio: 4/3; }
+.pol img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pol figcaption { font: 600 22px/1.1 var(--hand); color: var(--ink); padding: 10px 4px 14px; text-align: center; }
+.pol .credit { display: block; margin-top: -8px; padding: 0 4px 10px; font: 400 10px/1.3 var(--mono); color: var(--muted); text-align: center; }
+.pol .credit a { text-decoration: underline; text-underline-offset: 2px; }
+/* a photo we still don't have: dashed slot that says what goes there */
+.ph.todo { display: grid; place-items: center; text-align: center; padding: 16px; border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); background: repeating-linear-gradient(135deg, var(--soft) 0 10px, color-mix(in srgb, var(--soft) 60%, #fff) 10px 20px); }
+.ph.todo span { font: 500 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.ph.logos { display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); }
+
+/* the story: a vertical line on the left that fills as you scroll, a dot per chapter */
+.story { position: relative; padding-block: 20px 60px; }
+.rail { position: absolute; top: 0; bottom: 0; left: 30px; width: 2px; background: var(--line); }
+.rail i { position: absolute; inset: 0 0 auto; height: var(--p, 0%); background: var(--accent); border-radius: 2px; }
+.ch { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 7vw, 96px) 80px; }
+.ch .dot { position: absolute; left: 21px; top: calc(clamp(48px, 7vw, 96px) + 6px); width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: border-color .4s, background .4s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.ch.in .dot { border-color: var(--accent); background: var(--accent); transform: scale(1.15); box-shadow: 0 0 0 6px var(--bg); }
+.ch .txt { align-self: start; min-width: 0; }
+.ch .pics { min-width: 0; }
+.ch .k { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.ch .k .yr { font: 500 12px var(--mono); color: var(--accent); letter-spacing: .1em; }
+.ch .k .pl { font: 500 12px var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.ch h2 { margin-top: 14px; font-size: clamp(36px, 4.6vw, 64px); font-variation-settings: "wdth" 84; }
+.ch p { margin-top: 18px; color: var(--muted); max-width: 32em; }
+.ch p + p { margin-top: 12px; }
+.ch p b { color: var(--ink); font-weight: 600; }
+.ch .note { margin-top: 18px; font: 600 24px/1.1 var(--hand); color: var(--accent); transform: rotate(-2deg); display: inline-block; }
+.ch .pics { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.ch .pics .pol:nth-child(1) { --r: -3deg; }
+.ch .pics .pol:nth-child(2) { --r: 2.5deg; margin-top: 46px; }
+.ch .pics .pol:only-child { grid-column: 1 / -1; width: min(100%, 420px); justify-self: center; --r: 2deg; margin: 0; }
+.ch.flip .pics { order: -1; }
+
+/* Alura certificates: a loose pile of dark cards, each one links to the real certificate */
+.certs { display: grid; gap: 0; margin-top: 30px; }
+.cert { position: relative; display: grid; gap: 6px; padding: 16px 18px 14px; border-radius: 12px; background: var(--ink); color: #fff; box-shadow: 0 16px 30px -16px rgba(26,16,48,.6); transform: rotate(var(--r)); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.cert + .cert { margin-top: 10px; }
+.cert:nth-child(2) { margin-left: 18px; }
+.cert:hover, .cert:focus-visible { transform: rotate(0deg) translateY(-8px) scale(1.03); z-index: 2; }
+.cert::after { content: ""; position: absolute; top: 14px; right: 16px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--marker); box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 10px var(--marker); }
+.cert-k { font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #B7A6F0; }
+.cert strong { font: 800 19px/1.08 var(--display); font-variation-settings: "wdth" 88; letter-spacing: -.01em; padding-right: 30px; }
+.cert-m { font: 500 12px var(--mono); color: #C9C0E0; }
+.cert-f { display: flex; justify-content: space-between; margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.18); font: 500 11px var(--mono); color: #C9C0E0; }
+.cert-f span:last-child { color: var(--marker); }
+.ch .certs { opacity: 0; transform: translateY(-20px); transition: opacity .6s .2s, transform .9s .2s cubic-bezier(.3,1.5,.5,1); }
+.ch.in .certs { opacity: 1; transform: none; }
+
+/* channels strip inside the TinocandoTV chapter */
+.chans { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.chan { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+.chan img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.chan small { font: 500 11px var(--mono); color: var(--muted); font-weight: 500; }
+
+/* map of the three cities, drawn by hand */
+.route { margin-top: 26px; width: min(100%, 360px); }
+.route path.trail { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 7; }
+.route circle { fill: var(--accent); }
+.route circle.home { fill: var(--marker); stroke: var(--ink); stroke-width: 1.5; }
+.route text { font: 600 17px var(--hand); fill: var(--ink); }
+
+@media (max-width: 1000px) {
+  .rail { left: 9px; }
+  .ch { grid-template-columns: minmax(0, 1fr); padding-left: 42px; }
+  .ch .dot { left: 0; }
+  .ch.flip .pics { order: 0; }
+  .ch .pics { margin-top: 8px; max-width: 560px; }
+}
+@media (max-width: 600px) {
+  .ch .pics.certs-wrap { grid-template-columns: minmax(0, 1fr); }
+  .ch .pics.certs-wrap .pol { width: 62%; }
+  .certs { margin-top: 6px; padding-right: 18px; }
+}
+.certs { min-width: 0; }
+
+/* reveal: text slides up, polaroids drop in tilted and settle */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+.ch .pol { opacity: 0; transform: translateY(-30px) rotate(calc(var(--r, 0deg) * 3)); transition: opacity .6s, transform .9s cubic-bezier(.3,1.5,.5,1); }
+.ch.in .pol { opacity: 1; transform: rotate(var(--r, 0deg)); }
+.ch.in .pol:nth-child(2) { transition-delay: .15s; }
+.ch.in .pol:hover { transform: rotate(0deg) scale(1.03); transition-delay: 0s; }
+
+/* closing */
+.end { padding-block: clamp(60px, 9vw, 120px); text-align: center; }
+.end .card { background: var(--ink); color: #fff; border-radius: 28px; padding: clamp(36px, 6vw, 80px) 24px; }
+.end h2 { font-size: clamp(40px, 6vw, 88px); font-variation-settings: "wdth" 80; }
+.end h2 em { font: 400 1em/1 var(--brush); color: var(--marker); font-style: normal; filter: url(#ink-sm); }
+.end p { margin: 18px auto 0; max-width: 30em; color: #C9C0E0; }
+.end .cta { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.end .btn.ghost { color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+
+footer { padding-block: 30px 50px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+/* draft notes for Edmundo (not part of the page) */
+.todo-bar { position: fixed; right: 16px; bottom: 16px; z-index: 40; max-width: 290px; background: var(--ink); color: #fff; border-radius: 16px; padding: 14px 16px; font-size: 13px; line-height: 1.45; box-shadow: 0 12px 30px -10px rgba(0,0,0,.4); }
+.todo-bar b { color: var(--marker); font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+.todo-bar button { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: #fff; opacity: .6; cursor: pointer; font-size: 16px; }
+@media (max-width: 600px) { .todo-bar { left: 16px; right: 16px; max-width: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+  .rv, .ch .pol { opacity: 1; transform: rotate(var(--r, 0deg)); }
+  .ch .certs { opacity: 1; transform: none; }
+  .hero h1 .mk::before { transform: scaleX(1) rotate(-1.2deg); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink-sm" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.9" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 8.6" result="mask"/><feComposite in="SourceGraphic" in2="mask" operator="in" result="dry"/><feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="2" seed="9" result="n2"/><feDisplacementMap in="dry" in2="n2" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="bm" href="#" aria-label="byedstudio"><span class="pr">&gt;</span><span class="tt">byed</span><span class="cur"></span><span class="paint">Studio</span></a>
+    <nav class="links"><a href="#">Portfólio</a><a href="#">Cases</a><a href="#">Lab</a><a class="on" href="#">Sobre</a><a href="#">Contato</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="mono">Sobre</p>
+      <h1>Quem <span class="mk">sou eu</span></h1>
+      <p class="lede">Sou o <b>Edmundo Pires Neto</b>, mineiro de Conselheiro Lafaiete. Passei pela física, aprendi a programar sozinho e fiquei anos dentro de canais grandes do YouTube. Hoje junto essas coisas num trabalho só: <b>criar automações para quem produz vídeo</b>.</p>
+      <div class="where"><span class="chip">Conselheiro Lafaiete → Viçosa → BH</span><span class="chip">dev + audiovisual</span></div>
+    </div>
+    <figure class="pol">
+      <div class="ph"><img src="../public/contact/edmundo.webp" alt="Edmundo sorrindo, de óculos, com um lago e árvores ao fundo"></div>
+      <figcaption>oi, sou eu :)</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap story" aria-label="Minha história">
+    <div class="rail" aria-hidden="true"><i></i></div>
+
+    <!-- 1. Viçosa -->
+    <article class="ch">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="txt rv">
+        <div class="k"><span class="yr">2019</span><span class="pl">Viçosa, MG</span></div>
+        <h2>Um ano de física</h2>
+        <p>Saí de Lafaiete para estudar Física na <b>UFV</b>. Fiquei um ano. Não virei físico, mas aprendi a desmontar um problema até entender como ele funciona por dentro.</p>
+        <svg class="route" viewBox="0 0 360 150" role="img" aria-label="Mapa desenhado: Belo Horizonte, Conselheiro Lafaiete e Viçosa">
+          <path class="trail" d="M70 34 C 80 70, 100 100, 130 112 S 230 120, 296 62"/>
+          <circle cx="70" cy="34" r="6"/><text x="84" y="30">BH</text>
+          <circle class="home" cx="130" cy="112" r="8"/><text x="90" y="142">C. Lafaiete</text>
+          <circle cx="296" cy="62" r="6"/><text x="252" y="42">Viçosa</text>
+        </svg>
+      </div>
+      <div class="pics">
+        <figure class="pol wide">
+          <div class="ph"><img src="../public/sobre/ufv-predio-principal.webp" alt="Prédio principal da UFV, com palmeiras imperiais em volta" loading="lazy"></div>
+          <figcaption>o prédio principal</figcaption>
+          <small class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Universidade_Federal_de_Vi%C3%A7osa_-_Pr%C3%A9dio_principal,_2015.jpg" target="_blank" rel="noopener">Mateus S. Figueiredo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>
+        </figure>
+        <figure class="pol wide">
+          <div class="ph"><img src="../public/sobre/ufv-quatro-pilastras.webp" alt="As Quatro Pilastras, portão de entrada da UFV" loading="lazy"></div>
+          <figcaption>as Quatro Pilastras</figcaption>
+          <small class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Vi%C3%A7osa_MG_Brasil_-_Universidade_Federal_de_Vi%C3%A7osa_-_panoramio.jpg" target="_blank" rel="noopener">Josue Marinho</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.pt-br" target="_blank" rel="noopener">CC BY 3.0</a></small>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 2. Pandemia -->
+    <article class="ch flip">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="txt rv">
+        <div class="k"><span class="yr">2020 – 2023</span><span class="pl">De volta a Lafaiete</span></div>
+        <h2>A pandemia virou escola</h2>
+        <p>Voltei para casa e, com o mundo parado, comecei a programar com cursos online, a maioria na <b>Alura</b>. Não parei mais: segui estudando mesmo depois de começar a trabalhar, de Python a React.</p>
+        <p>Também entrei em <b>Ciência da Computação</b> pelo Descomplica. Tranquei o curso para me dedicar aos projetos que já estavam acontecendo.</p>
+        <span class="note">3 formações, 19 cursos, 188 horas</span>
+      </div>
+      <div class="pics certs-wrap">
+        <figure class="pol">
+          <div class="ph todo"><span>seu setup ou<br>você estudando</span></div>
+          <figcaption>o quarto-escritório</figcaption>
+        </figure>
+        <div class="certs" aria-label="Certificados da Alura">
+          <a class="cert" style="--r:-5deg" href="https://cursos.alura.com.br/degree/certificate/8d97a54c-8649-4bf8-8846-8c4704965228" target="_blank" rel="noopener">
+            <span class="cert-k">Certificado · Alura</span>
+            <strong>Python com Orientação a Objetos</strong>
+            <span class="cert-m">9 cursos · 93 h</span>
+            <span class="cert-f"><span>set 2022</span><span>ver ↗</span></span>
+          </a>
+          <a class="cert" style="--r:2deg" href="https://cursos.alura.com.br/degree/certificate/10311e51-0852-4fe5-949e-07fcf28a1f4e" target="_blank" rel="noopener">
+            <span class="cert-k">Certificado · Alura</span>
+            <strong>Aplicações Web Acessíveis</strong>
+            <span class="cert-m">3 cursos · 20 h</span>
+            <span class="cert-f"><span>mar 2023</span><span>ver ↗</span></span>
+          </a>
+          <a class="cert" style="--r:-1.5deg" href="https://cursos.alura.com.br/degree/certificate/00b12d67-f637-48af-b595-998f2ca2fd6e" target="_blank" rel="noopener">
+            <span class="cert-k">Certificado · Alura</span>
+            <strong>React com TypeScript</strong>
+            <span class="cert-m">7 cursos · 75 h</span>
+            <span class="cert-f"><span>jul 2023</span><span>ver ↗</span></span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. TinocandoTV -->
+    <article class="ch">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="txt rv">
+        <div class="k"><span class="yr">2022 – 2025</span><span class="pl">YouTube</span></div>
+        <h2>Três anos dentro de um canal grande</h2>
+        <p>No <b>TinocandoTV</b> comecei na pesquisa e acabei coordenando o andamento do canal inteiro: pauta, roteiro, produção e prazo. Foi lá que escrevi minhas primeiras automações de verdade, porque a rotina de um canal desse tamanho pedia.</p>
+        <p>No caminho peguei freelas para outros canais.</p>
+        <div class="chans">
+          <span class="chan"><img src="../public/channels/tino-avatar.webp" alt="">TinocandoTV <small>3 anos</small></span>
+          <span class="chan"><img src="../public/channels/eh-avatar.webp" alt="">Estranha História <small>freela</small></span>
+          <span class="chan"><img src="../public/channels/nost-avatar.webp" alt="">Nostalgia <small>freela</small></span>
+        </div>
+      </div>
+      <div class="pics">
+        <figure class="pol wide">
+          <div class="ph" style="aspect-ratio: 3/2"><img src="../public/sobre/mec-livros.webp" alt="Edmundo e o Tinoco apontando para o painel do MEC Livros num evento" loading="lazy" style="object-position: 50% 40%"></div>
+          <figcaption>MEC Livros, com o Tinoco</figcaption>
+        </figure>
+        <figure class="pol wide">
+          <div class="ph logos"><img style="object-fit:contain" src="../public/channels/tino-banner.webp" alt="Banner do canal TinocandoTV"></div>
+          <figcaption>TinocandoTV</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 4. Hoje -->
+    <article class="ch flip">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="txt rv">
+        <div class="k"><span class="yr">2026</span><span class="pl">Belo Horizonte, MG</span></div>
+        <h2>Dev numa produtora</h2>
+        <p>Este ano entrei na <b>Hemisfério Criativo</b>, uma produtora audiovisual de Belo Horizonte, como desenvolvedor. É o primeiro lugar onde tudo o que aprendi trabalha junto.</p>
+        <p>Eu sei como uma produção funciona por dentro, então sei onde ela perde tempo. Meu trabalho é criar as automações que tiram esse peso da equipe.</p>
+        <span class="note">os dois mundos, enfim no mesmo lugar</span>
+      </div>
+      <div class="pics">
+        <figure class="pol wide">
+          <div class="ph logos"><img src="../public/sobre/hemisferio-criativo.webp" alt="Logo da Hemisfério Criativo" style="width:56%;height:auto"></div>
+          <figcaption>Hemisfério Criativo, BH</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap end">
+    <div class="card rv">
+      <h2>E daqui pra <em>frente</em></h2>
+      <p>O Lab mostra o que ando construindo agora. Se tiver um projeto em mente, me chama.</p>
+      <div class="cta"><a class="btn" href="#">Ver o Lab →</a><a class="btn ghost" href="#">Falar comigo</a></div>
+    </div>
+  </section>
+
+  <footer class="wrap"><span>byedstudio · Edmundo Pires</span><span>edmundopires@outlook.com</span></footer>
+</main>
+
+<aside class="todo-bar" id="todo">
+  <button aria-label="Fechar" onclick="this.parentElement.remove()">×</button>
+  <b>Rascunho · falta</b>
+  Faltam 2 fotos (quadros tracejados): seu setup e você no trabalho.
+</aside>
+
+<script>
+// chapters light up and their polaroids drop in once they enter the viewport
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); e.target.querySelectorAll(".rv").forEach((r) => r.classList.add("in")); io.unobserve(e.target); }
+}), { rootMargin: "0px 0px -20% 0px" });
+document.querySelectorAll(".ch, .end .rv").forEach((el) => reduce ? (el.classList.add("in"), el.querySelectorAll(".rv").forEach((r) => r.classList.add("in"))) : io.observe(el));
+
+// the rail fills up to the middle of the screen
+const story = document.querySelector(".story"), fill = document.querySelector(".rail i");
+function railFill() {
+  const r = story.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height));
+  fill.style.setProperty("--p", (p * 100).toFixed(1) + "%");
+}
+addEventListener("scroll", railFill, { passive: true });
+addEventListener("resize", railFill);
+railFill();
+</script>
+</body>
+</html>

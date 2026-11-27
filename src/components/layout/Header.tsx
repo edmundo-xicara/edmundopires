@@ -40,6 +40,7 @@ export function Header() {
     { href: "/portfolio", label: t("nav.portfolio") },
     { href: "/cases", label: t("nav.cases") },
     { href: "/lab", label: t("nav.lab") },
+    { href: "/sobre", label: t("nav.about") },
   ];
   const isActive = (href: string) =>
     href === "/" ? location.pathname === "/" : location.pathname === href || location.pathname.startsWith(href + "/");
