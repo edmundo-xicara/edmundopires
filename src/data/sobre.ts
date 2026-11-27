@@ -7,6 +7,8 @@ export type SobrePhoto = {
   caption: Localized;
   shape?: "portrait" | "wide" | "photo"; // 4:5, 4:3, 3:2
   logo?: boolean;
+  /** Clicking the photo opens this page in a new tab */
+  href?: string;
   credit?: { author: string; href: string; license: string; licenseHref: string };
 };
 
@@ -166,6 +168,7 @@ export const sobreChapters: SobreChapter[] = [
         caption: { pt: "Hemisfério Criativo, BH", en: "Hemisfério Criativo, BH" },
         shape: "wide",
         logo: true,
+        href: "http://hemisferiocriativo.com.br/",
       },
     ],
   },

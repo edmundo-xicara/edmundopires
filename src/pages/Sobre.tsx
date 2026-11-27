@@ -22,9 +22,21 @@ function Polaroid({ photo, tilt, className = "" }: { photo: SobrePhoto; tilt: nu
   const { language } = useLanguage();
   return (
     <figure className={`sobre-pol ${className}`} style={{ "--r": `${tilt}deg` } as CSSProperties}>
-      <div className={`ph ${photo.shape ?? "portrait"}${photo.logo ? " logo" : ""}`}>
-        <img src={photo.src} alt={pick(photo.alt, language)} loading="lazy" />
-      </div>
+      {photo.href ? (
+        <a
+          href={photo.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`ph ${photo.shape ?? "portrait"}${photo.logo ? " logo" : ""}`}
+          aria-label={`${pick(photo.alt, language)} (${language === "pt" ? "abre o site" : "opens the website"})`}
+        >
+          <img src={photo.src} alt="" loading="lazy" />
+        </a>
+      ) : (
+        <div className={`ph ${photo.shape ?? "portrait"}${photo.logo ? " logo" : ""}`}>
+          <img src={photo.src} alt={pick(photo.alt, language)} loading="lazy" />
+        </div>
+      )}
       <figcaption>{pick(photo.caption, language)}</figcaption>
       {photo.credit && (
         <small className="credit">
